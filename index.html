@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Forever ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Initial Overlay */
+.overlay {
+    text-align: center;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background: white;
+    color: #ff4d6d;
+}
+
+#no {
+    background: white;
+    color: black;
+    position: absolute;
+}
+
+/* Slideshow container */
+.slideshow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 400%; /* doubled for seamless loop */
+    height: 100vh;
+    display: flex;
+    animation: slide 30s linear infinite;
+}
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Right to left animation */
+@keyframes slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100vw); }
+}
+
+/* Message Overlay */
+.message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 20px;
+    font-size: 28px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+    <h1>Will you stay with me forever? ❤️</h1>
+    <button id="yes">Yes ❤️</button>
+    <button id="no">No 🙈</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+/* No button runs */
+noBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* YES click */
+yesBtn.addEventListener("click", function() {
+
+    document.body.innerHTML = `
+        <div class="slideshow">
+            <div class="slide" style="background-image:url('pic.jpeg')"></div>
+            <div class="slide" style="background-image:url('pic1.jpeg')"></div>
+            <div class="slide" style="background-image:url('pic2.jpeg')"></div>
+            <div class="slide" style="background-image:url('pic3.jpeg')"></div>
+            <div class="slide" style="background-image:url('pic4.jpeg')"></div>
+            <div class="slide" style="background-image:url('pic5.jpeg')"></div>
+
+            <!-- Duplicate slides for seamless loop -->
+            <div class="slide" style="background-image:url('pic.jpeg')"></div>
+            <div class="slide" style="background-image:url('pic1.jpeg')"></div>
+            <div class="slide" style="background-image:url('pic2.jpeg')"></div>
+            <div class="slide" style="background-image:url('pic3.jpeg')"></div>
+            <div class="slide" style="background-image:url('pic4.jpeg')"></div>
+            <div class="slide" style="background-image:url('pic5.jpeg')"></div>
+        </div>
+
+        <div class="message">
+            💖 Every memory with you is my favorite story 💖 <br><br>
+            If I had to choose again,  
+            in every lifetime,  
+            in every universe —  
+            I would still choose you.
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
