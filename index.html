@@ -8,20 +8,38 @@
 body {
     margin: 0;
     padding: 0;
+    height: 100vh;
     overflow: hidden;
     font-family: 'Segoe UI', sans-serif;
-    height: 100vh;
-    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+
+    background: linear-gradient(135deg, #2c3e50, #4ca1af);
+    background-size: 200% 200%;
+    animation: gradientMove 8s ease infinite;
+
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
     color: white;
 }
 
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
 /* Initial Overlay */
 .overlay {
-    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255, 0, 100, 0.3);
+    position: relative;
 }
+
 
 /* Buttons */
 button {
@@ -42,6 +60,7 @@ button {
     background: white;
     color: black;
     position: absolute;
+    z-index: 999;
 }
 
 /* Slideshow container */
@@ -86,7 +105,7 @@ button {
 <body>
 
 <div class="overlay">
-    <h1>Will you stay with me forever? ❤️</h1>
+    <h1>Hey Pinky do you love me ? ❤️</h1>
     <button id="yes">Yes ❤️</button>
     <button id="no">No 🙈</button>
 </div>
@@ -96,12 +115,25 @@ const noBtn = document.getElementById("no");
 const yesBtn = document.getElementById("yes");
 
 /* No button runs */
-noBtn.addEventListener("mouseover", function() {
-    const x = Math.random() * (window.innerWidth - 100);
-    const y = Math.random() * (window.innerHeight - 50);
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
+const overlay = document.querySelector(".overlay");
+
+noBtn.addEventListener("mouseenter", function () {
+
+    const overlayRect = overlay.getBoundingClientRect();
+
+    const buttonWidth = noBtn.offsetWidth;
+    const buttonHeight = noBtn.offsetHeight;
+
+    const maxX = overlay.clientWidth - buttonWidth;
+    const maxY = overlay.clientHeight - buttonHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
 });
+
 
 /* YES click */
 yesBtn.addEventListener("click", function() {
@@ -125,11 +157,9 @@ yesBtn.addEventListener("click", function() {
         </div>
 
         <div class="message">
+            This is the Best Decision You choose
             💖 Every memory with you is my favorite story 💖 <br><br>
-            If I had to choose again,  
-            in every lifetime,  
-            in every universe —  
-            I would still choose you.
+            Thanks for choosing me my love 💖
         </div>
     `;
 });
